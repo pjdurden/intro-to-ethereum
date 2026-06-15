@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <style>
+    .lbl{fill:#c9d1d9;font-size:13px;} .small{fill:#8b949e;font-size:11px;}
+    .node{fill:#161b22;stroke:#30363d;stroke-width:1.5;} .title{fill:#e6edf3;font-size:15px;font-weight:bold;}
+    .op{fill:#161b22;stroke:#30363d;stroke-width:1.5;}
+  </style>
+  <rect width="760" height="400" fill="#0d1117"/>
+  <text x="24" y="34" class="title">The EVM &#8212; a stack machine that pays gas per step</text>
+  <text x="24" y="56" class="small">running PUSH 2 &#183; PUSH 3 &#183; ADD &#8594; leaves 5 on the stack; every opcode burns gas</text>
+
+  <!-- bytecode tape -->
+  <text x="40" y="92" class="small">bytecode</text>
+  <g>
+    <rect class="op" x="40"  y="100" width="90" height="34" rx="4"/><text x="85"  y="122" text-anchor="middle" class="lbl">PUSH 2</text>
+    <rect class="op" x="140" y="100" width="90" height="34" rx="4"/><text x="185" y="122" text-anchor="middle" class="lbl">PUSH 3</text>
+    <rect class="op" x="240" y="100" width="90" height="34" rx="4"/><text x="285" y="122" text-anchor="middle" class="lbl">ADD</text>
+    <rect class="op" x="340" y="100" width="90" height="34" rx="4"/><text x="385" y="122" text-anchor="middle" class="lbl">STOP</text>
+  </g>
+  <!-- program counter -->
+  <polygon points="85,142 78,156 92,156" fill="#3fb950">
+    <animate attributeName="points"
+      values="85,142 78,156 92,156; 185,142 178,156 192,156; 285,142 278,156 292,156; 385,142 378,156 392,156; 85,142 78,156 92,156"
+      dur="6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1"/>
+  </polygon>
+
+  <!-- stack -->
+  <text x="60" y="196" class="small">stack (256-bit words)</text>
+  <rect class="node" x="60" y="206" width="120" height="150" rx="6"/>
+  <!-- bottom slot -->
+  <g>
+    <rect x="72" y="312" width="96" height="34" rx="4" fill="#1f6feb" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;0.5;0.55;1" calcMode="linear"/>
+    </rect>
+    <text x="120" y="334" text-anchor="middle" class="lbl" opacity="0">2
+      <animate attributeName="opacity" values="0;1;1;0;0" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;0.5;0.55;1" calcMode="linear"/>
+    </text>
+  </g>
+  <g>
+    <rect x="72" y="272" width="96" height="34" rx="4" fill="#388bfd" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;0" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;0.5;0.55;1" calcMode="linear"/>
+    </rect>
+    <text x="120" y="294" text-anchor="middle" class="lbl" opacity="0">3
+      <animate attributeName="opacity" values="0;0;1;0;0" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;0.5;0.55;1" calcMode="linear"/>
+    </text>
+  </g>
+  <!-- result after ADD -->
+  <g>
+    <rect x="72" y="312" width="96" height="34" rx="4" fill="#2ea043" opacity="0">
+      <animate attributeName="opacity" values="0;0;0;1;1" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;0.5;0.75;1" calcMode="linear"/>
+    </rect>
+    <text x="120" y="334" text-anchor="middle" class="lbl" fill="#0d1117" font-weight="bold" opacity="0">5
+      <animate attributeName="opacity" values="0;0;0;1;1" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;0.5;0.75;1" calcMode="linear"/>
+    </text>
+  </g>
+
+  <!-- data locations -->
+  <g transform="translate(230,196)">
+    <text x="0" y="0" class="small">memory &#8212; volatile, byte-addressed, grows (costs gas)</text>
+    <rect class="node" x="0" y="10" width="280" height="40" rx="6"/>
+    <text x="140" y="35" text-anchor="middle" class="small" fill="#8b949e">scratchpad, cleared after the call</text>
+
+    <text x="0" y="78" class="small">storage &#8212; persistent (the contract's MPT)</text>
+    <rect class="node" x="0" y="88" width="280" height="40" rx="6" stroke="#bb8009"/>
+    <text x="140" y="113" text-anchor="middle" class="small" fill="#d29922">SSTORE/SLOAD &#8212; the expensive ones</text>
+
+    <text x="0" y="156" class="small">calldata &#8212; read-only input from the caller</text>
+  </g>
+
+  <!-- gas meter -->
+  <g transform="translate(600,196)">
+    <rect x="0" y="10" width="130" height="60" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="65" y="34" text-anchor="middle" class="small">gas remaining</text>
+    <text x="65" y="58" text-anchor="middle" fill="#f0883e" font-size="16" font-weight="bold">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+      &#8595; per opcode
+    </text>
+  </g>
+
+  <text x="380" y="388" text-anchor="middle" class="small">out of gas &#8594; revert (state undone, gas still spent) &#183; deterministic: every node recomputes the same result</text>
+</svg>
