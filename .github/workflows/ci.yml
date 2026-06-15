@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    name: Docs & examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate SVGs, links, and chapter numbering
+        run: python3 scripts/check.py
+
+      - name: Run example self-tests
+        run: |
+          set -e
+          cd examples
+          for f in *.py; do
+            echo "::group::$f"
+            python3 "$f"
+            echo "::endgroup::"
+          done
