@@ -5,6 +5,10 @@ Thumbs.db
 .idea/
 .vscode/
 
+# python
+__pycache__/
+*.py[cod]
+
 # scratch
 *.tmp
 scratch/
