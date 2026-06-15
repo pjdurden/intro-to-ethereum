@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <style>
+    .lbl{fill:#c9d1d9;font-size:13px;} .small{fill:#8b949e;font-size:11px;}
+    .node{fill:#161b22;stroke:#30363d;stroke-width:1.5;} .title{fill:#e6edf3;font-size:15px;font-weight:bold;}
+  </style>
+  <rect width="760" height="360" fill="#0d1117"/>
+  <text x="24" y="34" class="title">ZK rollup &#8212; prove validity, don't wait to disprove fraud</text>
+  <text x="24" y="56" class="small">a succinct proof says "this batch executed correctly"; L1 verifies it cheaply &#8594; instant finality</text>
+
+  <!-- batch -->
+  <rect class="node" x="40" y="120" width="120" height="80" rx="6"/>
+  <text x="100" y="150" text-anchor="middle" class="lbl">batch of</text>
+  <text x="100" y="168" text-anchor="middle" class="lbl">txns</text>
+  <text x="100" y="190" text-anchor="middle" class="small">heavy compute</text>
+
+  <!-- prover -->
+  <rect class="node" x="220" y="110" width="150" height="100" rx="6"/>
+  <text x="295" y="148" text-anchor="middle" class="lbl">Prover</text>
+  <text x="295" y="170" text-anchor="middle" class="small">runs the batch,</text>
+  <text x="295" y="186" text-anchor="middle" class="small">emits a proof</text>
+  <g>
+    <rect x="220" y="110" width="150" height="100" rx="6" fill="#8957e5" opacity="0">
+      <animate attributeName="opacity" values="0;0.5;0;0;0" dur="5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- tiny proof -->
+  <g>
+    <rect class="node" x="430" y="138" width="90" height="44" rx="6" stroke="#a371f7"/>
+    <text x="475" y="165" text-anchor="middle" class="lbl" fill="#d2a8ff">&#960; proof</text>
+  </g>
+  <text x="475" y="206" text-anchor="middle" class="small" fill="#8b949e">small &amp; fast to check</text>
+
+  <!-- verifier on L1 -->
+  <rect class="node" x="580" y="120" width="150" height="80" rx="6" stroke="#2ea043"/>
+  <text x="655" y="150" text-anchor="middle" class="lbl" fill="#3fb950">L1 Verifier</text>
+  <text x="655" y="172" text-anchor="middle" class="small">accept / reject</text>
+  <text x="655" y="190" text-anchor="middle" class="small">in one cheap step</text>
+
+  <!-- moving packets -->
+  <circle r="7" fill="#a371f7">
+    <animateMotion path="M160,160 H220" dur="5s" repeatCount="indefinite" keyPoints="0;1;1;1;1" keyTimes="0;0.2;0.4;0.7;1" calcMode="linear"/>
+  </circle>
+  <circle r="6" fill="#d2a8ff">
+    <animateMotion path="M370,160 H430 M520,160 H580" dur="5s" begin="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M160,160 H220" stroke="#30363d" stroke-width="2"/>
+  <path d="M370,160 H430" stroke="#30363d" stroke-width="2"/>
+  <path d="M520,160 H580" stroke="#30363d" stroke-width="2"/>
+
+  <!-- comparison footer -->
+  <text x="380" y="262" text-anchor="middle" class="small" fill="#a371f7">SNARK &#8212; tiny proof, needs a trusted setup &#183; STARK &#8212; bigger proof, no setup, post-quantum</text>
+  <text x="380" y="312" text-anchor="middle" class="small">no challenge window: validity is proven up front, so withdrawals finalize fast (proving is the cost)</text>
+</svg>

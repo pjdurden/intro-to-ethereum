@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <style>
+    .lbl{fill:#c9d1d9;font-size:13px;} .small{fill:#8b949e;font-size:11px;}
+    .node{fill:#161b22;stroke:#30363d;stroke-width:1.5;} .title{fill:#e6edf3;font-size:15px;font-weight:bold;}
+  </style>
+  <rect width="760" height="380" fill="#0d1117"/>
+  <text x="24" y="34" class="title">EIP-4844 &#8212; blobs give rollups cheap, temporary data</text>
+  <text x="24" y="56" class="small">rollups don't need data forever, only long enough to challenge/reconstruct &#8212; so blobs expire</text>
+
+  <!-- calldata column -->
+  <rect x="60" y="92" width="300" height="240" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="210" y="120" text-anchor="middle" class="lbl">old way: calldata</text>
+  <rect x="90" y="140" width="240" height="40" rx="4" fill="#30363d"/>
+  <text x="210" y="166" text-anchor="middle" class="small">stored in every block, forever</text>
+  <rect x="90" y="196" width="240" height="40" rx="4" fill="#30363d"/>
+  <text x="210" y="222" text-anchor="middle" class="small">competes with normal gas</text>
+  <text x="210" y="280" text-anchor="middle" class="small" fill="#f85149">expensive &#183; permanent &#183; bottleneck</text>
+
+  <!-- blob column -->
+  <rect x="400" y="92" width="300" height="240" rx="10" fill="#0f1d2e" stroke="#1f3a5f"/>
+  <text x="550" y="120" text-anchor="middle" class="lbl" fill="#58a6ff">new way: blobs</text>
+
+  <!-- blob that fades out (pruned) -->
+  <g>
+    <rect x="430" y="140" width="240" height="40" rx="4" fill="#1f6feb">
+      <animate attributeName="opacity" values="1;1;1;0.15;0.15" dur="5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="550" y="166" text-anchor="middle" class="small" fill="#c9d1d9">
+      <tspan>blob data</tspan>
+      <animate attributeName="opacity" values="1;1;1;0.2;0.2" dur="5s" repeatCount="indefinite"/>
+    </text>
+    <text x="550" y="196" text-anchor="middle" class="small" fill="#8b949e" opacity="0">pruned after ~18 days
+      <animate attributeName="opacity" values="0;0;0;1;1" dur="5s" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <rect x="430" y="222" width="240" height="40" rx="4" fill="#1f3a5f"/>
+  <text x="550" y="248" text-anchor="middle" class="small" fill="#58a6ff">separate blob fee market</text>
+  <text x="550" y="300" text-anchor="middle" class="small" fill="#3fb950">cheap &#183; temporary &#183; own gas lane</text>
+
+  <text x="380" y="360" text-anchor="middle" class="small">consensus keeps only a KZG commitment long-term; danksharding scales blob count further</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <style>
+    .lbl{fill:#c9d1d9;font-size:13px;} .small{fill:#8b949e;font-size:11px;}
+    .node{fill:#161b22;stroke:#30363d;stroke-width:1.5;} .title{fill:#e6edf3;font-size:15px;font-weight:bold;}
+  </style>
+  <rect width="760" height="380" fill="#0d1117"/>
+  <text x="24" y="34" class="title">The rollup blueprint &#8212; execute off-chain, settle on L1</text>
+  <text x="24" y="56" class="small">cheap, fast execution on L2; L1 holds the data and adjudicates, so L2 inherits L1 security</text>
+
+  <!-- L2 lane -->
+  <rect x="40" y="92" width="680" height="120" rx="10" fill="#0f1d2e" stroke="#1f3a5f"/>
+  <text x="56" y="114" class="small" fill="#58a6ff">LAYER 2 (off-chain)</text>
+
+  <rect class="node" x="64" y="132" width="120" height="56" rx="6"/>
+  <text x="124" y="158" text-anchor="middle" class="lbl">1000s of</text>
+  <text x="124" y="176" text-anchor="middle" class="lbl">user txns</text>
+
+  <rect class="node" x="240" y="132" width="130" height="56" rx="6"/>
+  <text x="305" y="158" text-anchor="middle" class="lbl">Sequencer</text>
+  <text x="305" y="176" text-anchor="middle" class="small">orders + executes</text>
+
+  <rect class="node" x="430" y="132" width="150" height="56" rx="6"/>
+  <text x="505" y="158" text-anchor="middle" class="lbl">Batch + compress</text>
+  <text x="505" y="176" text-anchor="middle" class="small">one blob of data</text>
+
+  <!-- moving packet L2 -->
+  <circle r="7" fill="#3fb950">
+    <animateMotion path="M184,160 H240 M370,160 H430 M580,160 V250 H400" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M184,160 H240" stroke="#30363d" stroke-width="2"/>
+  <path d="M370,160 H430" stroke="#30363d" stroke-width="2"/>
+
+  <!-- down to L1 -->
+  <path d="M505,188 V250 H440" stroke="#30363d" stroke-width="2" fill="none"/>
+  <path d="M440,250 l10,-5 l0,10 z" fill="#30363d"/>
+
+  <!-- L1 lane -->
+  <rect x="40" y="248" width="680" height="96" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="56" y="270" class="small" fill="#8b949e">LAYER 1 (Ethereum)</text>
+
+  <rect class="node" x="180" y="282" width="180" height="44" rx="6"/>
+  <text x="270" y="309" text-anchor="middle" class="lbl">Settlement: state root</text>
+  <rect class="node" x="400" y="282" width="180" height="44" rx="6"/>
+  <text x="490" y="309" text-anchor="middle" class="lbl">Data availability</text>
+
+  <text x="270" y="338" text-anchor="middle" class="small" fill="#8b949e">who owns what</text>
+  <text x="490" y="338" text-anchor="middle" class="small" fill="#8b949e">so anyone can reconstruct L2</text>
+</svg>
