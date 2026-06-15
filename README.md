@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <em>How the Ethereum L1 actually works — built from first principles, with diagrams that move.</em>
+  <em>How Ethereum actually works — the L1, and the rollups that scale it — built from first principles, with diagrams that move.</em>
 </p>
 
 <p align="center">
@@ -15,11 +15,11 @@
 
 ---
 
-This is a compact, opinionated reference on the **Ethereum Layer 1** — the data structures, cryptography, state model, transaction flow, consensus, and economics that make it work. Each chapter is self-contained, builds on the last, and comes with its own diagrams.
+This is a compact, opinionated reference on how Ethereum works — the data structures, cryptography, state model, transaction flow, consensus, and economics of the **Layer 1** (Part I), and the **rollups / Layer 2** that scale it (Part II). Each chapter is self-contained, builds on the last, and comes with its own diagrams.
 
-It's written **bottom-up**: we start with the humble trie, add hashing to get the state tree, add keys and signatures, then assemble accounts, transactions, consensus, and the economics on top. By the last chapter you can trace a transaction from a private key all the way to a finalized, rewarded block — and explain why none of it works on Bitcoin.
+It's written **bottom-up**: we start with the humble trie, add hashing to get the state tree, add keys and signatures, then assemble accounts, transactions, consensus, and economics on top — then move *above* L1 to optimistic and ZK rollups, data availability, and the trust model of sequencers and bridges. By the end you can trace a transaction from a private key all the way to a finalized block, explain why none of it works on Bitcoin, and reason about every trust assumption a rollup makes.
 
-> **Scope:** Layer 1 only, for now. Rollups / L2s are a planned follow-up section.
+> **Two parts:** **Part I — Layer 1** (Chapters 01–09) and **Part II — Layer 2 / Rollups** (Chapters 10–15).
 
 ---
 
@@ -35,11 +35,20 @@ flowchart TB
     C6 --> C7["07 · Block Lifecycle<br/><i>propose → finalize</i>"]
     C7 --> C8["08 · Validator Economics<br/><i>rewards, MEV</i>"]
     C8 --> C9["09 · Bitcoin Contrast<br/><i>why UTXO blocks contracts</i>"]
+    C9 -.->|Part II| C10["10 · Why Scale Off-Chain<br/><i>trilemma, roadmap</i>"]
+    C10 --> C11["11 · Rollup Blueprint<br/><i>execute off, settle on</i>"]
+    C11 --> C12["12 · Optimistic<br/><i>fraud proofs</i>"]
+    C11 --> C13["13 · ZK / Validity<br/><i>validity proofs</i>"]
+    C12 --> C14["14 · Data Availability<br/><i>blobs, EIP-4844</i>"]
+    C13 --> C14
+    C14 --> C15["15 · Sequencers, Bridges & Trust<br/><i>escape hatches</i>"]
 ```
 
 ---
 
 ## Chapters
+
+### Part I — Layer 1
 
 | # | Chapter | What you'll learn |
 |---|---|---|
@@ -53,6 +62,17 @@ flowchart TB
 | 08 | [**Validator Economics**](chapters/08-validator-economics.md) | Base reward math, the four vote components, APR, MEV |
 | 09 | [**Bitcoin Contrast**](chapters/09-bitcoin-contrast.md) | Why the UTXO model can't hold contract state |
 
+### Part II — Layer 2 / Rollups
+
+| # | Chapter | What you'll learn |
+|---|---|---|
+| 10 | [**Why Scale Off-Chain**](chapters/10-why-scale-off-chain.md) | The scaling trilemma and the rollup-centric roadmap |
+| 11 | [**The Rollup Blueprint**](chapters/11-rollup-blueprint.md) | Execute off-chain, settle on L1; what "inherits L1 security" means |
+| 12 | [**Optimistic Rollups**](chapters/12-optimistic-rollups.md) | Fraud proofs, the challenge window, why withdrawals take ~7 days |
+| 13 | [**ZK / Validity Rollups**](chapters/13-zk-rollups.md) | Validity proofs, SNARK vs STARK, fast finality |
+| 14 | [**Data Availability**](chapters/14-data-availability.md) | Calldata → EIP-4844 blobs → danksharding; validiums |
+| 15 | [**Sequencers, Bridges & Trust**](chapters/15-sequencers-bridges-trust.md) | Centralized sequencers, escape hatches, bridge risk |
+
 ---
 
 ## Watch it move
@@ -65,6 +85,10 @@ A few concepts are far easier to *see* than to read. These animated SVGs are emb
 | <img src="assets/patricia-split.svg" width="320"> | **Radix split** — a chunk splits at the divergence point | [01](chapters/01-tries.md) |
 | <img src="assets/eip1559.svg" width="320"> | **EIP-1559** — base fee chases 50% fullness, and burns | [05](chapters/05-transactions.md) |
 | <img src="assets/bls-aggregation.svg" width="320"> | **BLS aggregation** — N signatures collapse into one point | [03](chapters/03-cryptography.md) |
+| <img src="assets/rollup-dataflow.svg" width="320"> | **Rollup data flow** — execute on L2, settle + post data on L1 | [11](chapters/11-rollup-blueprint.md) |
+| <img src="assets/optimistic-challenge.svg" width="320"> | **Optimistic challenge window** — assume valid, allow fraud proofs | [12](chapters/12-optimistic-rollups.md) |
+| <img src="assets/zk-prove-verify.svg" width="320"> | **ZK prove → verify** — a succinct proof L1 checks cheaply | [13](chapters/13-zk-rollups.md) |
+| <img src="assets/blob-vs-calldata.svg" width="320"> | **EIP-4844 blobs** — cheap, temporary data with its own fee market | [14](chapters/14-data-availability.md) |
 
 > All animations are **hand-authored SVG** (MIT-licensed, no external dependencies). If your viewer doesn't animate SVG, the static frame is still a correct diagram.
 
@@ -75,6 +99,8 @@ Canonical interactive / animated visualizations worth a look (external, their ow
 - [ethereum.org — *Intro to Ethereum*](https://ethereum.org/en/developers/docs/) — official docs with diagrams
 - [Patricia Merkle Trie spec](https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/) — the MPT, in depth
 - [*Proof of Stake* visual explainers](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/) — finality and attestations
+- [*Layer 2 / scaling*](https://ethereum.org/en/developers/docs/scaling/) — rollups, data availability, and the roadmap
+- [L2BEAT](https://l2beat.com/) — live risk/trust comparison across real rollups
 
 ---
 
