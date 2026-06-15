@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="200" fill="url(#bg)"/>
+  <!-- spinning ETH diamond -->
+  <g transform="translate(120,100)">
+    <g>
+      <polygon points="0,-50 30,5 0,25 -30,5" fill="#627eea" opacity="0.9"/>
+      <polygon points="0,-50 30,5 0,5" fill="#8198ee"/>
+      <polygon points="0,35 30,12 0,55 -30,12" fill="#627eea" opacity="0.7"/>
+      <polygon points="0,35 30,12 0,40" fill="#8198ee" opacity="0.7"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="9s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  <text x="240" y="92" fill="#e6edf3" font-size="34" font-weight="bold">Intro to Ethereum</text>
+  <text x="242" y="122" fill="#8b949e" font-size="15">how the L1 actually works &#8212; tries, crypto, state, consensus, economics</text>
+  <text x="242" y="150" fill="#3fb950" font-size="13">from first principles, with diagrams that move</text>
+</svg>

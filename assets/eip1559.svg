@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <style>
+    .lbl{fill:#c9d1d9;font-size:13px;} .small{fill:#8b949e;font-size:11px;}
+    .title{fill:#e6edf3;font-size:15px;font-weight:bold;} .ax{stroke:#30363d;stroke-width:1.5;}
+  </style>
+  <rect width="760" height="380" fill="#0d1117"/>
+  <text x="24" y="34" class="title">EIP-1559 &#8212; base fee chases 50% block fullness, and burns</text>
+  <text x="24" y="56" class="small">block &gt;50% full &#8594; base fee rises next block; &lt;50% &#8594; it falls. tips go to the proposer.</text>
+
+  <!-- target line -->
+  <line class="ax" x1="80" y1="200" x2="520" y2="200" stroke-dasharray="4 4" stroke="#d29922"/>
+  <text x="528" y="204" class="small" fill="#d29922">50% target</text>
+
+  <!-- blocks: fullness bars -->
+  <g>
+    <rect x="100" y="140" width="48" height="60" fill="#1f6feb"/>
+    <rect x="170" y="120" width="48" height="80" fill="#1f6feb"/>
+    <rect x="240" y="170" width="48" height="30" fill="#1f6feb" opacity="0.6"/>
+    <rect x="310" y="110" width="48" height="90" fill="#1f6feb"/>
+    <rect x="380" y="185" width="48" height="15" fill="#1f6feb" opacity="0.5"/>
+    <rect x="450" y="130" width="48" height="70" fill="#1f6feb"/>
+  </g>
+  <text x="290" y="226" text-anchor="middle" class="small">block fullness &#8594;</text>
+
+  <!-- base fee curve, animated draw -->
+  <polyline points="100,250 170,242 240,228 310,248 380,260 450,242 520,255" fill="none" stroke="#3fb950" stroke-width="3">
+    <animate attributeName="stroke-dasharray" values="0,800;800,0" dur="3s" repeatCount="indefinite"/>
+  </polyline>
+  <text x="100" y="284" class="small" fill="#3fb950">base fee (burned &#128293;)</text>
+
+  <!-- burn counter -->
+  <g transform="translate(600,120)">
+    <rect x="0" y="0" width="140" height="120" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="70" y="28" text-anchor="middle" class="small">ETH burned</text>
+    <text x="70" y="64" text-anchor="middle" fill="#f85149" font-size="22" font-weight="bold">&#128293;
+      <animate attributeName="font-size" values="20;26;20" dur="1.5s" repeatCount="indefinite"/>
+    </text>
+    <text x="70" y="98" text-anchor="middle" class="small" fill="#8b949e">base_fee &#215; gas_used</text>
+    <text x="70" y="114" text-anchor="middle" class="small" fill="#8b949e">leaves supply forever</text>
+  </g>
+
+  <text x="290" y="316" text-anchor="middle" class="small">maxFeePerGas = your cap &#183; actual = base_fee + tip &#183; refund = (limit &#8722; used) &#215; maxFee</text>
+</svg>

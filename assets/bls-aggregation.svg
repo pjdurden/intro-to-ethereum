@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <style>
+    .lbl{fill:#c9d1d9;font-size:13px;} .small{fill:#8b949e;font-size:11px;}
+    .title{fill:#e6edf3;font-size:15px;font-weight:bold;}
+  </style>
+  <rect width="760" height="380" fill="#0d1117"/>
+  <text x="24" y="34" class="title">BLS aggregation &#8212; 128 signatures collapse into one point</text>
+  <text x="24" y="56" class="small">all validators sign the same message &#8594; sigs add (EC point addition) &#8594; one sig + a bitfield</text>
+
+  <!-- individual sigs flying into the aggregate -->
+  <g>
+    <circle cx="120" cy="120" r="16" fill="#1f6feb">
+      <animate attributeName="cx" values="120;400" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="120;190" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0.2" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="120" cy="190" r="16" fill="#388bfd">
+      <animate attributeName="cx" values="120;400" dur="4s" begin="0.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0.2" dur="4s" begin="0.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="120" cy="260" r="16" fill="#1f6feb">
+      <animate attributeName="cx" values="120;400" dur="4s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="260;190" dur="4s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0.2" dur="4s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="190" cy="155" r="12" fill="#58a6ff">
+      <animate attributeName="cx" values="190;400" dur="4s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="155;190" dur="4s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0.2" dur="4s" begin="0.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="190" cy="225" r="12" fill="#58a6ff">
+      <animate attributeName="cx" values="190;400" dur="4s" begin="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="225;190" dur="4s" begin="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0.2" dur="4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <text x="150" y="306" text-anchor="middle" class="small">sig&#8321; sig&#8322; sig&#8323; &#8230; sig&#8345;</text>
+
+  <!-- plus -->
+  <text x="300" y="198" text-anchor="middle" fill="#8b949e" font-size="28">+</text>
+
+  <!-- aggregate -->
+  <circle cx="400" cy="190" r="30" fill="#2ea043">
+    <animate attributeName="r" values="28;34;28" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="400" y="195" text-anchor="middle" class="lbl" fill="#0d1117" font-weight="bold">&#931;</text>
+  <text x="400" y="252" text-anchor="middle" class="small" fill="#3fb950">agg_sig (same size as one)</text>
+
+  <!-- verify -->
+  <path d="M445,190 L520,190" stroke="#30363d" stroke-width="2"/>
+  <path d="M520,190 l-10,-5 l0,10 z" fill="#30363d"/>
+  <g transform="translate(530,150)">
+    <rect x="0" y="0" width="200" height="80" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="100" y="30" text-anchor="middle" class="lbl">verify once</text>
+    <text x="100" y="54" text-anchor="middle" class="small">one pairing check,</text>
+    <text x="100" y="70" text-anchor="middle" class="small">any number of signers</text>
+  </g>
+
+  <text x="380" y="348" text-anchor="middle" class="small">curve BLS12-381 &#183; slower per-sig than ECDSA, but verification cost is flat in N</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <style>
+    .lbl   { fill:#c9d1d9; font-size:13px; }
+    .small { fill:#8b949e; font-size:11px; }
+    .node  { fill:#161b22; stroke:#30363d; stroke-width:1.5; }
+    .edge  { stroke:#30363d; stroke-width:2; fill:none; }
+    .title { fill:#e6edf3; font-size:15px; font-weight:bold; }
+  </style>
+  <rect x="0" y="0" width="760" height="440" fill="#0d1117"/>
+  <text x="24" y="34" class="title">Merkle proof &#8212; proving L2 belongs, without the whole tree</text>
+  <text x="24" y="56" class="small">siblings travel with the proof; verifier recomputes upward and checks the root</text>
+
+  <!-- edges -->
+  <path class="edge" d="M380,140 L200,210"/>
+  <path class="edge" d="M380,140 L560,210"/>
+  <path class="edge" d="M200,250 L120,320"/>
+  <path class="edge" d="M200,250 L280,320"/>
+  <path class="edge" d="M560,250 L480,320"/>
+  <path class="edge" d="M560,250 L640,320"/>
+
+  <!-- ROOT -->
+  <g>
+    <rect class="node" x="320" y="108" width="120" height="40" rx="6"/>
+    <text x="380" y="133" text-anchor="middle" class="lbl">ROOT</text>
+    <rect x="320" y="108" width="120" height="40" rx="6" fill="#2ea043" opacity="0">
+      <animate attributeName="opacity" values="0;0;0;0.85;0.85;0" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="380" y="133" text-anchor="middle" class="lbl" fill="#0d1117" opacity="0">ROOT &#10003;
+      <animate attributeName="opacity" values="0;0;0;1;1;0" dur="6s" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <!-- H12 (recomputed) -->
+  <g>
+    <rect class="node" x="140" y="210" width="120" height="40" rx="6"/>
+    <text x="200" y="235" text-anchor="middle" class="lbl">H12</text>
+    <rect x="140" y="210" width="120" height="40" rx="6" fill="#1f6feb" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.85;0.85;0;0" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="200" y="235" text-anchor="middle" class="lbl" fill="#0d1117" opacity="0">H(H1,H2)
+      <animate attributeName="opacity" values="0;0;1;1;0;0" dur="6s" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <!-- H34 (sibling, provided) -->
+  <g>
+    <rect class="node" x="500" y="210" width="120" height="40" rx="6"/>
+    <text x="560" y="235" text-anchor="middle" class="lbl">H34</text>
+    <rect x="500" y="210" width="120" height="40" rx="6" fill="#bb8009" opacity="0">
+      <animate attributeName="opacity" values="0;0.8;0.8;0.8;0;0" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="560" y="266" text-anchor="middle" class="small" fill="#d29922" opacity="0">sibling (given)
+      <animate attributeName="opacity" values="0;1;1;1;0;0" dur="6s" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <!-- leaves -->
+  <g>
+    <rect class="node" x="72" y="320" width="96" height="38" rx="6"/>
+    <text x="120" y="344" text-anchor="middle" class="lbl">H1</text>
+    <rect x="72" y="320" width="96" height="38" rx="6" fill="#bb8009" opacity="0">
+      <animate attributeName="opacity" values="0;0.8;0.4;0;0;0" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="120" y="378" text-anchor="middle" class="small" fill="#d29922" opacity="0">sibling
+      <animate attributeName="opacity" values="0;1;1;0;0;0" dur="6s" repeatCount="indefinite"/>
+    </text>
+  </g>
+  <g>
+    <rect class="node" x="232" y="320" width="96" height="38" rx="6" stroke="#2ea043" stroke-width="2"/>
+    <text x="280" y="344" text-anchor="middle" class="lbl" fill="#3fb950">H2</text>
+    <text x="280" y="378" text-anchor="middle" class="small" fill="#3fb950">L2 (proving)</text>
+  </g>
+  <rect class="node" x="432" y="320" width="96" height="38" rx="6"/>
+  <text x="480" y="344" text-anchor="middle" class="small">H3</text>
+  <rect class="node" x="592" y="320" width="96" height="38" rx="6"/>
+  <text x="640" y="344" text-anchor="middle" class="small">H4</text>
+
+  <!-- caption -->
+  <text x="380" y="418" text-anchor="middle" class="small">
+    proof = { H1, H34 } &#8212; O(log n) hashes regardless of tree size
+  </text>
+</svg>
