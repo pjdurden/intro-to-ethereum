@@ -54,7 +54,7 @@ The verifier doesn't need your public key in advance. `ecrecover` **recovers the
 
 ### The problem ECDSA hits at scale
 
-128+ validators attest to every block ([Chapter 07](07-block-lifecycle.md)). With ECDSA those are **128 independent signatures** to carry and verify. At ~1M validators, that does not scale.
+One validator in 32 attests in every slot, split into committees of at least 128 ([Chapter 07](07-block-lifecycle.md)). With ECDSA each committee alone means **128 or more independent signatures** to carry and verify. At ~1M validators, that does not scale.
 
 ### Boneh–Lynn–Shacham
 
@@ -86,7 +86,7 @@ BLS key generation and signing are **slower** than ECDSA, and it uses a pairing-
 ## Key takeaways
 
 - **Keccak-256** addresses and fingerprints everything.
-- **secp256k1 + ECDSA**: your address is `keccak256(privkey × G)`; `ecrecover` proves authorship without exposing the key.
+- **secp256k1 + ECDSA**: your address is the last 20 bytes of `keccak256(privkey × G)`; `ecrecover` proves authorship without exposing the key.
 - **BLS12-381 + BLS**: signatures add up into one point so consensus can verify thousands of attestations at once.
 
 ➡️ Next: [**04 · Accounts & State**](04-accounts-and-state.md) — what those addresses actually point to.

@@ -35,8 +35,8 @@ flowchart LR
 
 Each **slot** (12 seconds), a proposer is selected via **RANDAO**:
 
-- All validators contribute random values by **revealing hash preimages**.
-- These are **XOR'd together** into a shared random seed.
+- Each block's proposer contributes by **signing the current epoch number** with its BLS key. Nobody else can produce that value, and anyone can check it.
+- The **hash** of each reveal is **XOR'd** into a shared random seed.
 - Not perfectly unbiasable — the last revealer sees others' values first — but **grinding attacks are expensive** (you'd have to forgo rewards by withholding, for marginal influence).
 
 ---
@@ -46,12 +46,14 @@ Each **slot** (12 seconds), a proposer is selected via **RANDAO**:
 | Offense | Consequence |
 |---|---|
 | **Double-sign** (propose two blocks for one slot) | slashed |
-| **Conflicting attestations** (equivocation) | slashed |
+| **Conflicting attestations** (two votes for one target epoch, or one vote that surrounds another) | slashed |
 
 The penalty is **proportional to how many validators are slashed simultaneously** (the *correlation penalty*):
 
+The share of your stake you lose is **3× the share of all staked ETH slashed** in the same window of 8192 epochs (~36 days):
+
 - A **lone bug** → small loss.
-- A **coordinated attack** (many validators slashed together) → lose **everything** + ejected.
+- A **coordinated attack** (⅓ of all stake slashed together) → lose **everything** + ejected.
 
 > This design punishes *attacks*, not honest mistakes. The protocol assumes individual operators occasionally misconfigure; it reserves maximum punishment for the correlated behavior that only a real attack produces.
 
@@ -84,7 +86,7 @@ flowchart LR
 
 ## Participation cliff — the inactivity leak
 
-Below **⅔ participation**, the **inactivity leak** kicks in: offline validators are **penalized instead of rewarded**, bleeding their stake until enough exit to restore a ⅔ majority among those remaining.
+Below **⅔ participation** the chain stops finalizing. After **more than 4 epochs** without finality (~26 minutes), the **inactivity leak** kicks in: offline validators lose stake at a **growing rate**, and even the online ones earn no attestation rewards, until enough exit to restore a ⅔ majority among those remaining.
 
 > This is the protocol's self-healing mechanism. If half the validators vanish (a partition, an outage), the chain can't finalize — so it gradually drains the absent ones until the active set is once again a ⅔ supermajority and finality resumes. Liveness is recovered by *making absence expensive*.
 
@@ -96,6 +98,6 @@ Below **⅔ participation**, the **inactivity leak** kicks in: offline validator
 - **RANDAO** picks proposers; **slashing** with a correlation penalty punishes attacks far harder than mistakes.
 - **LMD-GHOST** advances the tip; **Casper FFG** finalizes checkpoints (⅔ over 2 epochs, ~12–15 min). The **inactivity leak** restores finality after mass downtime.
 
-> **Upgrade facts last checked 25 December 2026**, with Pectra (7 May 2025) and Fusaka (3 December 2025) live on mainnet. Sources: [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251), [Electra consensus spec](https://github.com/ethereum/consensus-specs/blob/master/specs/electra/beacon-chain.md).
+> **Upgrade facts last checked 25 December 2026**, with Pectra (7 May 2025) and Fusaka (3 December 2025) live on mainnet. Sources: [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251), [Electra consensus spec](https://github.com/ethereum/consensus-specs/blob/master/specs/electra/beacon-chain.md). Slashing and leak constants: [Bellatrix](https://github.com/ethereum/consensus-specs/blob/master/specs/bellatrix/beacon-chain.md), [phase 0](https://github.com/ethereum/consensus-specs/blob/master/specs/phase0/beacon-chain.md).
 
 ➡️ Next: [**07 · Block Lifecycle**](07-block-lifecycle.md) — these pieces in motion, one block at a time.

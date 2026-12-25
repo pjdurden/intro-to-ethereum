@@ -45,7 +45,7 @@ How it works:
 
 - A blob is a large chunk of data attached to a block but **not accessible to the EVM** — contracts only see a small **KZG commitment** (a cryptographic fingerprint, kin to a Merkle root from [Chapter 02](02-merkle-and-mpt.md)).
 - Consensus nodes guarantee the blob was **available** for ~18 days (4096 epochs) — long enough for any fraud proof or reconstruction — then **prune** it.
-- Blobs have their **own gas market**, so a busy rollup no longer drives up fees for ordinary users (and vice versa).
+- Blobs have their **own gas market**, so a busy rollup no longer drives up fees for ordinary users. Since Fusaka there is one link back: the blob base fee stops falling once it is below about **1/16 of the normal base fee** ([EIP-7918](https://eips.ethereum.org/EIPS/eip-7918)).
 
 > "Available for long enough, then forgotten" is exactly matched to what rollups need. Permanence was wasted money; blobs stop paying for it.
 
@@ -70,6 +70,8 @@ Sampling leaves room for more blobs, and [EIP-7892](https://eips.ethereum.org/EI
 | Pectra, May 2025 ([EIP-7691](https://eips.ethereum.org/EIPS/eip-7691)) | 6 / 9 |
 | BPO1, 9 December 2025 | 10 / 15 |
 | BPO2, 7 January 2026 | **14 / 21** |
+
+A single transaction can carry at most **6 blobs** (EIP-7594).
 
 ## Danksharding — where it's heading
 

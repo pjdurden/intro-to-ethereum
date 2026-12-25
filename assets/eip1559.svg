@@ -39,5 +39,5 @@
     <text x="70" y="114" text-anchor="middle" class="small" fill="#8b949e">leaves supply forever</text>
   </g>
 
-  <text x="290" y="316" text-anchor="middle" class="small">maxFeePerGas = your cap &#183; actual = base_fee + tip &#183; refund = (limit &#8722; used) &#215; maxFee</text>
+  <text x="290" y="316" text-anchor="middle" class="small">maxFeePerGas = your cap &#183; actual = base_fee + tip &#183; refund = (limit &#8722; used) &#215; price paid</text>
 </svg>

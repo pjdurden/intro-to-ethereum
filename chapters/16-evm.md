@@ -37,7 +37,8 @@ Where bytes live matters enormously — for both semantics and gas:
 
 Execution is a loop over **bytecode**, one opcode at a time, driven by a **program counter**:
 
-- Each opcode has a **fixed gas cost** — `ADD` is 3, `MUL` is 5, `SLOAD`/`SSTORE` cost hundreds to thousands, `keccak256` scales with input size.
+- Each opcode has a **set gas cost** — `ADD` is 3, `MUL` is 5, and `keccak256` is 30 plus 6 per 32-byte word.
+- Storage costs depend on whether the transaction has already touched the slot ([EIP-2929](https://eips.ethereum.org/EIPS/eip-2929)): `SLOAD` is **2,100** the first time and **100** after that; `SSTORE` runs from **100** up to **22,100** for writing a new value into an untouched empty slot.
 - Gas is deducted as you go ([Chapter 05](05-transactions.md#gas)). Run out → **out-of-gas revert**.
 - The machine **halts** on `STOP`, `RETURN`, `REVERT`, or out-of-gas.
 
@@ -73,8 +74,8 @@ Contracts call other contracts via **messages**, each opening a new **call frame
 
 ## Contract creation
 
-- **`CREATE`** — new address derived from `keccak256(sender, nonce)` ([Chapter 04](04-accounts-and-state.md)).
-- **`CREATE2`** — address derived from `keccak256(sender, salt, init_code)`, so it's **predictable before deployment** (useful for counterfactual / state-channel patterns).
+- **`CREATE`** — new address is the last 20 bytes of `keccak256(rlp([sender, nonce]))` ([Chapter 04](04-accounts-and-state.md)).
+- **`CREATE2`** — address is the last 20 bytes of `keccak256(0xff ++ sender ++ salt ++ keccak256(init_code))` ([EIP-1014](https://eips.ethereum.org/EIPS/eip-1014)), so it's **predictable before deployment** (useful for counterfactual / state-channel patterns).
 
 In both, the **init code runs once and returns the runtime bytecode**, which is what gets stored at the new address (`codeHash`).
 
@@ -92,7 +93,8 @@ Some operations are too expensive to express in opcodes, so the EVM exposes them
 
 - **`ecrecover`** — ECDSA public-key recovery ([Chapter 03](03-cryptography.md#ecdsa--signing-transactions)), at address `0x01`.
 - **`sha256`**, **`ripemd160`**, **`modexp`**, **identity**.
-- **BLS12-381** ops and the **KZG point-evaluation** precompile that lets contracts verify blob commitments ([Chapter 14](14-data-availability.md)).
+- **`P256VERIFY`** — signature checks on the secp256r1 curve, at address `0x100`, since Fusaka ([EIP-7951](https://eips.ethereum.org/EIPS/eip-7951)).
+- **BLS12-381** ops (since Pectra, [EIP-2537](https://eips.ethereum.org/EIPS/eip-2537)) and the **KZG point-evaluation** precompile that lets contracts verify blob commitments ([Chapter 14](14-data-availability.md)).
 
 > Precompiles are the EVM's escape hatch for heavy cryptography: rather than make you pay opcode-by-opcode to verify a signature, the protocol bakes it in as one cheap call.
 
@@ -103,5 +105,7 @@ Some operations are too expensive to express in opcodes, so the EVM exposes them
 - The EVM is a **deterministic, stack-based, 256-bit** virtual machine — no I/O, no randomness — so every node reproduces the same result.
 - Data lives in **stack / memory / storage / calldata**, and **gas cost tracks real network burden** (storage writes are the expensive ones); gas also **bounds execution so it halts**.
 - **`CALL`/`DELEGATECALL`/`STATICCALL`** define the call model (delegatecall = others' code, your storage); **reverts are atomic** but still cost gas; **precompiles** expose heavy crypto cheaply.
+
+> **Formulas and constants last checked 25 December 2026**, with Fusaka live on mainnet. Sources: [EIP-2929](https://eips.ethereum.org/EIPS/eip-2929), [EIP-1014](https://eips.ethereum.org/EIPS/eip-1014), [Osaka gas table](https://github.com/ethereum/execution-specs/blob/master/src/ethereum/forks/osaka/vm/gas.py).
 
 ➡️ Next: [**17 · Verkle Trees**](17-verkle-trees.md) — how Ethereum plans to shrink the state proofs from [Chapter 02](02-merkle-and-mpt.md).
