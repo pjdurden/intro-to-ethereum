@@ -44,16 +44,36 @@ The key realization: **rollups don't need their data forever — only long enoug
 How it works:
 
 - A blob is a large chunk of data attached to a block but **not accessible to the EVM** — contracts only see a small **KZG commitment** (a cryptographic fingerprint, kin to a Merkle root from [Chapter 02](02-merkle-and-mpt.md)).
-- Consensus nodes guarantee the blob was **available** for ~18 days — long enough for any fraud proof or reconstruction — then **prune** it.
+- Consensus nodes guarantee the blob was **available** for ~18 days (4096 epochs) — long enough for any fraud proof or reconstruction — then **prune** it.
 - Blobs have their **own gas market**, so a busy rollup no longer drives up fees for ordinary users (and vice versa).
 
 > "Available for long enough, then forgotten" is exactly matched to what rollups need. Permanence was wasted money; blobs stop paying for it.
 
 ---
 
+## PeerDAS: sampling is live
+
+**EIP-4844 is "proto-danksharding": the blob mechanism, with every node downloading every blob.** That caps the blob count at what one node's bandwidth can carry. **Data availability sampling (DAS)** loosens that cap: nodes check that data was published by fetching **a few pieces** instead of all of it.
+
+It arrived on mainnet with the **Fusaka** upgrade on **3 December 2025**, as **PeerDAS** ([EIP-7594](https://eips.ethereum.org/EIPS/eip-7594)):
+
+- Each blob is **erasure-coded** to twice its size, and a block's blobs are cut into **128 columns**. **Any half** of the columns is enough to rebuild everything.
+- An ordinary node fetches **at least 8 of the 128 columns** each slot, chosen by its node ID. That is 1/16 of the extended data, or 1/8 of the original size.
+- Each piece carries a KZG proof, so it can be checked against the block's commitment on its own.
+- Nodes that run validators hold more columns, in step with their stake.
+
+Sampling leaves room for more blobs, and [EIP-7892](https://eips.ethereum.org/EIPS/eip-7892) lets small **blob-parameter-only (BPO)** forks raise the count without a full upgrade:
+
+| Since | Target / max blobs per block |
+|---|---|
+| Dencun, March 2024 | 3 / 6 |
+| Pectra, May 2025 ([EIP-7691](https://eips.ethereum.org/EIPS/eip-7691)) | 6 / 9 |
+| BPO1, 9 December 2025 | 10 / 15 |
+| BPO2, 7 January 2026 | **14 / 21** |
+
 ## Danksharding — where it's heading
 
-**EIP-4844 is "proto-danksharding": the blob mechanism, with a small fixed number of blobs per block.** Full **danksharding** scales the number of blobs up dramatically, using **data availability sampling (DAS)**: nodes verify a blob was published by **randomly sampling a few pieces** rather than downloading all of it — so the network can guarantee availability of far more data than any single node stores.
+PeerDAS extends each blob **on its own**. Full **danksharding** would erasure-code **across all the blobs in a block as well** (two dimensions instead of one), making recovery cheaper and allowing far more data per block. That part is still research.
 
 ```mermaid
 flowchart LR
@@ -61,7 +81,8 @@ flowchart LR
     Blob --> C[L1 keeps KZG commitment]
     Blob --> A[Consensus guarantees<br/>availability ~18 days]
     A --> Prune[Then pruned]
-    A -. danksharding .-> DAS[Nodes sample pieces<br/>to scale blob count]
+    A --> DAS[PeerDAS: each node samples<br/>a few of 128 columns]
+    DAS -. full danksharding .-> D2[2D erasure coding<br/>for far more blobs]
 ```
 
 ---
@@ -76,6 +97,8 @@ If a system posts its data **off-chain** (to a committee or "data availability c
 
 - **Data availability** = the batch inputs are public, so anyone can reconstruct L2 and exit unaided. Required alongside validity.
 - **Calldata** made this permanent and expensive; **EIP-4844 blobs** make it **temporary (~18 days), cheap, and metered on a separate fee market**, keeping only a KZG commitment long-term.
-- **Danksharding** scales blobs via **data availability sampling**. Posting data off-L1 makes it a **validium**, not a rollup.
+- **PeerDAS** (live since Fusaka, December 2025) lets nodes **sample a few columns** instead of downloading every blob, which took the limit from 9 to **21 blobs per block**. Full **danksharding** is the later, two-dimensional version. Posting data off-L1 makes it a **validium**, not a rollup.
+
+> **Upgrade facts last checked 25 December 2026**, with Pectra (7 May 2025) and Fusaka (3 December 2025) live on mainnet. Sources: [EIP-7594](https://eips.ethereum.org/EIPS/eip-7594), [EIP-7892](https://eips.ethereum.org/EIPS/eip-7892), [EIP-7607 (Fusaka)](https://eips.ethereum.org/EIPS/eip-7607), [mainnet blob schedule](https://github.com/ethereum/consensus-specs/blob/master/configs/mainnet.yaml), [ethereum.org on PeerDAS](https://ethereum.org/roadmap/fusaka/peerdas/).
 
 ➡️ Next: [**15 · Sequencers, Bridges & Trust**](15-sequencers-bridges-trust.md) — the parts that are still centralized, and the escape hatches that keep them honest.

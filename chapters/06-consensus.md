@@ -20,12 +20,14 @@ flowchart LR
       H --> X[Attack = outspend the world on hardware]
     end
     subgraph PoS
-      S[Lock 32 ETH] --> V[Honest → rewards]
+      S[Lock 32 to 2048 ETH] --> V[Honest → rewards]
       V --> Y[Attack = destroy value of your own stake]
     end
 ```
 
 **PoS attack is self-defeating:** buying enough ETH to control the network destroys the value of that very ETH, and provable misbehavior gets it **slashed**.
+
+**How much can one validator stake?** At least **32 ETH** to activate. Until Pectra (May 2025) 32 ETH was also the most that counted; [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) raised that ceiling to **2048 ETH** for validators that opt in to *compounding* (`0x02`) withdrawal credentials. Large operators can merge many validators into one, which means fewer signatures for the network to carry each epoch.
 
 ---
 
@@ -93,5 +95,7 @@ Below **⅔ participation**, the **inactivity leak** kicks in: offline validator
 - **PoS** swaps external energy cost for internal, slashable stake — attacks become economically self-defeating.
 - **RANDAO** picks proposers; **slashing** with a correlation penalty punishes attacks far harder than mistakes.
 - **LMD-GHOST** advances the tip; **Casper FFG** finalizes checkpoints (⅔ over 2 epochs, ~12–15 min). The **inactivity leak** restores finality after mass downtime.
+
+> **Upgrade facts last checked 25 December 2026**, with Pectra (7 May 2025) and Fusaka (3 December 2025) live on mainnet. Sources: [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251), [Electra consensus spec](https://github.com/ethereum/consensus-specs/blob/master/specs/electra/beacon-chain.md).
 
 ➡️ Next: [**07 · Block Lifecycle**](07-block-lifecycle.md) — these pieces in motion, one block at a time.

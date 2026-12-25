@@ -44,7 +44,7 @@ flowchart TB
     C10 --> C11["11 · Rollup Blueprint<br/><i>execute off, settle on</i>"]
     C11 --> C12["12 · Optimistic<br/><i>fraud proofs</i>"]
     C11 --> C13["13 · ZK / Validity<br/><i>validity proofs</i>"]
-    C12 --> C14["14 · Data Availability<br/><i>blobs, EIP-4844</i>"]
+    C12 --> C14["14 · Data Availability<br/><i>blobs, PeerDAS</i>"]
     C13 --> C14
     C14 --> C15["15 · Sequencers, Bridges & Trust<br/><i>escape hatches</i>"]
     C15 -.->|Part III| C16["16 · The EVM<br/><i>stack machine, gas, calls</i>"]
@@ -62,7 +62,7 @@ flowchart TB
 | 01 | [**Tries**](chapters/01-tries.md) | Trie vs radix vs Patricia; why Ethereum addresses state with bit-indexed trees |
 | 02 | [**Merkle Trees & the MPT**](chapters/02-merkle-and-mpt.md) | Merkle proofs, the three MPT node types, content-addressed storage |
 | 03 | [**Cryptography**](chapters/03-cryptography.md) | Keccak-256, secp256k1 + ECDSA, BLS signature aggregation |
-| 04 | [**Accounts & State**](chapters/04-accounts-and-state.md) | EOAs vs contracts, world-state trie, per-contract storage tries |
+| 04 | [**Accounts & State**](chapters/04-accounts-and-state.md) | EOAs vs contracts, EIP-7702 delegation, world-state trie, per-contract storage tries |
 | 05 | [**Transactions**](chapters/05-transactions.md) | Tx fields, mempool, gas, EIP-1559, the 6-step execution order |
 | 06 | [**Consensus**](chapters/06-consensus.md) | PoW vs PoS, RANDAO, slashing, LMD-GHOST + Casper FFG finality |
 | 07 | [**Block Lifecycle**](chapters/07-block-lifecycle.md) | Propose → attest → aggregate → finalize → reward |
@@ -77,7 +77,7 @@ flowchart TB
 | 11 | [**The Rollup Blueprint**](chapters/11-rollup-blueprint.md) | Execute off-chain, settle on L1; what "inherits L1 security" means |
 | 12 | [**Optimistic Rollups**](chapters/12-optimistic-rollups.md) | Fraud proofs, the challenge window, why withdrawals take ~7 days |
 | 13 | [**ZK / Validity Rollups**](chapters/13-zk-rollups.md) | Validity proofs, SNARK vs STARK, fast finality |
-| 14 | [**Data Availability**](chapters/14-data-availability.md) | Calldata → EIP-4844 blobs → danksharding; validiums |
+| 14 | [**Data Availability**](chapters/14-data-availability.md) | Calldata → EIP-4844 blobs → PeerDAS sampling → danksharding; validiums |
 | 15 | [**Sequencers, Bridges & Trust**](chapters/15-sequencers-bridges-trust.md) | Centralized sequencers, escape hatches, bridge risk |
 
 ### Part III — Under the Hood & the Frontier

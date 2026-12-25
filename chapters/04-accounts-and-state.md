@@ -15,6 +15,11 @@ A regular wallet, **controlled by a private key**.
 | `nonce` | transaction count — prevents **replay attacks** (each tx must use `nonce = current nonce`) |
 | `balance` | ETH held, in **wei** |
 
+**Since Pectra (May 2025), an EOA can also point at code.** With [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702), the key holder signs an authorization, and a type `0x04` transaction writes a **delegation indicator** (`0xef0100 || address`) into the EOA's code. Calls to the EOA then run the code at that address, in the EOA's own context.
+
+- It makes **batching** (approve + swap in one transaction), **sponsored gas** and **limited sub-keys** possible for an ordinary wallet address.
+- The delegation **stays until it is replaced or cleared** (by authorizing the zero address), and the **private key keeps full control**.
+
 ### Contract account
 
 **Controlled by code, not a key.**
@@ -79,8 +84,10 @@ All three are MPTs, all three roots sit in the **block header**, all three live 
 
 ## Key takeaways
 
-- **EOAs** are key-controlled; **contracts** are code-controlled and carry `codeHash` + `storageRoot`.
+- **EOAs** are key-controlled; **contracts** are code-controlled and carry `codeHash` + `storageRoot`. Since Pectra, an EOA can **delegate to a contract's code** (EIP-7702) while its key stays in charge.
 - The **world-state MPT** maps address → account; each contract's variables live in a **separate storage MPT** referenced by hash.
 - Each block commits **three trie roots** (state, transactions, receipts) into its header — the basis for light-client verification.
+
+> **Upgrade facts last checked 25 December 2026**, with Pectra (7 May 2025) and Fusaka (3 December 2025) live on mainnet. Sources: [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702), [EIP-7600 (Pectra)](https://eips.ethereum.org/EIPS/eip-7600).
 
 ➡️ Next: [**05 · Transactions**](05-transactions.md) — how state actually changes.
