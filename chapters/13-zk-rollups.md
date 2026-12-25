@@ -26,7 +26,7 @@ The two proof systems in use, at a glance:
 |---|---|---|
 | Proof size | very small | larger |
 | Verify cost | cheapest | higher (still cheap vs re-execution) |
-| **Trusted setup** | **required** (a one-time ceremony; if compromised, fake proofs possible) | **none** — trustless setup |
+| **Trusted setup** | **needed by many** (a one-time ceremony; if compromised, fake proofs possible), but not all: [Halo](https://eprint.iacr.org/2019/1021) works without one | **none** — trustless setup |
 | Quantum resistance | no (relies on elliptic curves) | **yes** (hash-based) |
 
 Both rest on the same cryptographic lineage as [Chapter 03](03-cryptography.md): hard math problems that make forging a valid proof infeasible.
@@ -57,7 +57,7 @@ flowchart LR
 | At least one honest watcher (as in optimistic) | **No** — validity is unconditional, not policed |
 | Trust the prover's honesty | **No** — a false statement can't produce a valid proof |
 | Data available on L1 | **Yes** — still needed to *use* the chain and reconstruct state ([Chapter 14](14-data-availability.md)) |
-| Trusted setup intact (SNARKs only) | Yes, for SNARKs; STARKs avoid it |
+| Trusted setup intact | Yes, for SNARKs that use one; STARKs avoid it |
 
 This is stronger than optimistic's 1-of-N honesty: correctness is **mathematically enforced**, not socially enforced. The remaining liability is the proof system itself (bugs in the circuit, or a botched setup).
 
@@ -79,7 +79,7 @@ This is stronger than optimistic's 1-of-N honesty: correctness is **mathematical
 ## Key takeaways
 
 - A **validity proof** asserts correct execution; L1's **verifier** checks it cheaply — verifying ≪ executing.
-- **SNARK** (tiny, needs trusted setup) vs **STARK** (bigger, no setup, post-quantum).
+- **SNARK** (tiny, often needs a trusted setup) vs **STARK** (bigger, no setup, post-quantum).
 - **No challenge window → fast finality**; cost shifts to heavy proving. Trust is **cryptographic**, not 1-of-N honest — but data must still be on L1.
 
 ➡️ Next: [**14 · Data Availability**](14-data-availability.md) — the other half of "inherits L1 security," and where blobs come in.

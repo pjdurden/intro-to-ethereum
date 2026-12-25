@@ -59,26 +59,27 @@ flowchart LR
 
 Every contract has its **own separate MPT** hanging off its `storageRoot`. It stores the contract's variables as key→value **slots** (`slot 0`, `slot 1`, …).
 
-- Physically, it lives in the **same LevelDB** as the world-state MPT.
+- Physically, it lives in the **same database** as the world-state MPT.
 - Logically, it's a **separate tree**. The world-state account record holds only a **hash pointer** (`storageRoot`) to it — not the tree itself.
 
 This nesting is the elegant part: the world state doesn't grow with contract data. It just points at hashes, and each contract's storage is its own self-contained, independently-provable subtree.
 
 ---
 
-## Three tries per block
+## The tries in every block header
 
-Every block header commits to **three independent MPT roots**:
+Ethereum launched with **three** MPT roots in the block header: state, transactions and receipts. The Shanghai upgrade added a fourth, for **withdrawals** ([EIP-4895](https://eips.ethereum.org/EIPS/eip-4895)):
 
 | Trie | Maps |
 |---|---|
 | **State trie** | `address → account` |
 | **Transaction trie** | index → transaction in this block |
 | **Receipts trie** | index → execution receipt (logs, gas used, status) |
+| **Withdrawals trie** (since Shanghai) | index → validator withdrawal credited in this block |
 
-All three are MPTs, all three roots sit in the **block header**, all three live in the **same LevelDB**. (Plus every contract's storage trie, which hangs off the state trie.)
+All four are MPTs, and all four roots sit in the **block header**. (Plus every contract's storage trie, which hangs off the state trie.)
 
-> Committing all three roots into the header is what lets a light client verify *"this transaction ran and produced this log, against this state"* with just the header and a handful of Merkle proofs — never downloading the chain.
+> Committing these roots into the header is what lets a light client verify *"this transaction ran and produced this log, against this state"* with just the header and a handful of Merkle proofs — never downloading the chain.
 
 ---
 
@@ -86,7 +87,7 @@ All three are MPTs, all three roots sit in the **block header**, all three live 
 
 - **EOAs** are key-controlled; **contracts** are code-controlled and carry `codeHash` + `storageRoot`. Since Pectra, an EOA can **delegate to a contract's code** (EIP-7702) while its key stays in charge.
 - The **world-state MPT** maps address → account; each contract's variables live in a **separate storage MPT** referenced by hash.
-- Each block commits **three trie roots** (state, transactions, receipts) into its header — the basis for light-client verification.
+- Each block commits its **state, transactions and receipts** roots, plus a **withdrawals** root since Shanghai, into its header — the basis for light-client verification.
 
 > **Upgrade facts last checked 25 December 2026**, with Pectra (7 May 2025) and Fusaka (3 December 2025) live on mainnet. Sources: [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702), [EIP-7600 (Pectra)](https://eips.ethereum.org/EIPS/eip-7600).
 

@@ -31,7 +31,7 @@ sequenceDiagram
 ## Step by step
 
 1. **RANDAO selects the proposer** for the slot ([Chapter 06](06-consensus.md#validator-selection--randao)).
-2. **Proposer assembles the block** — pulls transactions from the mempool ([Chapter 05](05-transactions.md)), executes them, and commits the resulting **`stateRoot`** (plus transaction and receipts roots) via the **MPT** ([Chapter 02](02-merkle-and-mpt.md)) into the header.
+2. **Proposer assembles the block** — pulls transactions from the mempool ([Chapter 05](05-transactions.md)), executes them, and commits the resulting **`stateRoot`** (plus the transactions, receipts and withdrawals roots) via the **MPT** ([Chapter 02](02-merkle-and-mpt.md)) into the header.
 3. **Broadcast** via **P2P gossip** to the network.
 4. **The slot's committees** — up to 64 of them, each with **at least 128 validators**, together 1/32 of the active set — independently **re-execute / verify** the block and sign **attestations** — votes on the block's validity and the chain head.
 5. **BLS signatures are aggregated** ([Chapter 03](03-cryptography.md#bls--signatures-that-aggregate)) — identical votes from all of a slot's committees fold into one signature plus a bitfield of signers (since Pectra, [EIP-7549](https://eips.ethereum.org/EIPS/eip-7549)). A block carries up to 8 such aggregates.
@@ -68,7 +68,7 @@ It helps to hold two timescales at once:
 ## Key takeaways
 
 - A block flows: **propose → gossip → attest → aggregate → finalize → reward**.
-- The proposer commits three MPT roots; the committees verify and vote (source/target/head); BLS folds matching votes into one signature.
+- The proposer commits the state, transactions, receipts and withdrawals roots; the committees verify and vote (source/target/head); BLS folds matching votes into one signature.
 - The **tip** advances every slot; **finality** arrives ~2 epochs later. Both clocks run at once.
 
 > **Formulas and constants last checked 25 December 2026**, with Fusaka live on mainnet. Sources: [phase 0](https://github.com/ethereum/consensus-specs/blob/master/specs/phase0/beacon-chain.md), [Altair](https://github.com/ethereum/consensus-specs/blob/master/specs/altair/beacon-chain.md), [Deneb](https://github.com/ethereum/consensus-specs/blob/master/specs/deneb/beacon-chain.md) and [Electra](https://github.com/ethereum/consensus-specs/blob/master/specs/electra/beacon-chain.md) consensus specs.

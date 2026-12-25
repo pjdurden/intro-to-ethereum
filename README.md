@@ -22,7 +22,7 @@
 
 This is a compact, opinionated reference on how Ethereum works — the data structures, cryptography, state model, transaction flow, consensus, and economics of the **Layer 1** (Part I), the **rollups / Layer 2** that scale it (Part II), and the **execution engine and state-structure frontier** underneath it all (Part III). Each chapter is self-contained, builds on the last, and comes with its own diagrams — plus a folder of [runnable, dependency-free examples](examples/) that implement the core ideas.
 
-It's written **bottom-up**: we start with the humble trie, add hashing to get the state tree, add keys and signatures, then assemble accounts, transactions, consensus, and economics on top — then move *above* L1 to optimistic and ZK rollups, data availability, and the trust model of sequencers and bridges — and finally open the black boxes: the EVM that executes everything, and the Verkle-tree future of state. By the end you can trace a transaction from a private key all the way to a finalized block, explain why none of it works on Bitcoin, and reason about every trust assumption a rollup makes.
+It's written **bottom-up**: we start with the humble trie, add hashing to get the state tree, add keys and signatures, then assemble accounts, transactions, consensus, and economics on top — then move *above* L1 to optimistic and ZK rollups, data availability, and the trust model of sequencers and bridges — and finally open the black boxes: the EVM that executes everything, and the search for a better state tree. By the end you can trace a transaction from a private key all the way to a finalized block, explain why none of it works on Bitcoin, and reason about every trust assumption a rollup makes.
 
 > **Three parts:** **Part I — Layer 1** (01–09), **Part II — Layer 2 / Rollups** (10–15), **Part III — Under the Hood & the Frontier** (16–17).
 
@@ -59,14 +59,14 @@ flowchart TB
 
 | # | Chapter | What you'll learn |
 |---|---|---|
-| 01 | [**Tries**](chapters/01-tries.md) | Trie vs radix vs Patricia; why Ethereum addresses state with bit-indexed trees |
+| 01 | [**Tries**](chapters/01-tries.md) | Trie vs radix vs Patricia; the idea behind Ethereum's state tree |
 | 02 | [**Merkle Trees & the MPT**](chapters/02-merkle-and-mpt.md) | Merkle proofs, the three MPT node types, content-addressed storage |
 | 03 | [**Cryptography**](chapters/03-cryptography.md) | Keccak-256, secp256k1 + ECDSA, BLS signature aggregation |
 | 04 | [**Accounts & State**](chapters/04-accounts-and-state.md) | EOAs vs contracts, EIP-7702 delegation, world-state trie, per-contract storage tries |
 | 05 | [**Transactions**](chapters/05-transactions.md) | Tx fields, mempool, gas, EIP-1559, the 6-step execution order |
 | 06 | [**Consensus**](chapters/06-consensus.md) | PoW vs PoS, RANDAO, slashing, LMD-GHOST + Casper FFG finality |
 | 07 | [**Block Lifecycle**](chapters/07-block-lifecycle.md) | Propose → attest → aggregate → finalize → reward |
-| 08 | [**Validator Economics**](chapters/08-validator-economics.md) | Base reward math, the four vote components, APR, MEV |
+| 08 | [**Validator Economics**](chapters/08-validator-economics.md) | Base reward math, where the reward goes, APR, MEV |
 | 09 | [**Bitcoin Contrast**](chapters/09-bitcoin-contrast.md) | Why the UTXO model can't hold contract state |
 
 ### Part II — Layer 2 / Rollups
@@ -85,7 +85,7 @@ flowchart TB
 | # | Chapter | What you'll learn |
 |---|---|---|
 | 16 | [**The EVM**](chapters/16-evm.md) | Stack machine, gas, data locations, the call model, precompiles |
-| 17 | [**Verkle Trees**](chapters/17-verkle-trees.md) | Why MPT proofs are too big, vector commitments, statelessness — and the live Verkle-vs-STARK debate |
+| 17 | [**Verkle Trees**](chapters/17-verkle-trees.md) | Why MPT proofs are too big, vector commitments, statelessness — and why the plan moved to a binary tree |
 
 ---
 
@@ -104,7 +104,7 @@ A few concepts are far easier to *see* than to read. These animated SVGs are emb
 | <img src="assets/zk-prove-verify.svg" width="320"> | **ZK prove → verify** — a succinct proof L1 checks cheaply | [13](chapters/13-zk-rollups.md) |
 | <img src="assets/blob-vs-calldata.svg" width="320"> | **EIP-4844 blobs** — cheap, temporary data with its own fee market | [14](chapters/14-data-availability.md) |
 | <img src="assets/evm-execution.svg" width="320"> | **EVM execution** — a stack machine spending gas per opcode | [16](chapters/16-evm.md) |
-| <img src="assets/verkle-vs-mpt.svg" width="320"> | **Verkle vs MPT** — proofs shrink from megabytes to ~200 KB | [17](chapters/17-verkle-trees.md) |
+| <img src="assets/verkle-vs-mpt.svg" width="320"> | **Verkle vs MPT** — proofs for 1,000 values shrink from ~3.5 MB to ~150 kB | [17](chapters/17-verkle-trees.md) |
 
 > All animations are **hand-authored SVG** (MIT-licensed, no external dependencies). If your viewer doesn't animate SVG, the static frame is still a correct diagram.
 

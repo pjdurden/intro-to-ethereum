@@ -1,6 +1,6 @@
 # 15 · Sequencers, Bridges & Trust
 
-> Rollups inherit L1 security for *correctness* ([12](12-optimistic-rollups.md), [13](13-zk-rollups.md)) and *data* ([14](14-data-availability.md)). But day-to-day they still lean on a centralized operator — the **sequencer** — and on **bridges** to move funds. This closing chapter is about what's still trusted, and the escape hatches that keep it honest.
+> Rollups inherit L1 security for *correctness* ([12](12-optimistic-rollups.md), [13](13-zk-rollups.md)) and *data* ([14](14-data-availability.md)). But day-to-day they still lean on a centralized operator — the **sequencer** — and on **bridges** to move funds. This last chapter of Part II is about what's still trusted, and the escape hatches that keep it honest.
 
 ---
 
@@ -86,6 +86,8 @@ A rollup is **trustless where it counts** (correctness + data, anchored on L1) a
 
 ---
 
-🎉 **That's Part II — and the book.** You can now trace a transaction from a private key ([03](03-cryptography.md)) through L1 state and consensus ([04](04-accounts-and-state.md)–[09](09-bitcoin-contrast.md)), up to a rollup that scales it ([10](10-why-scale-off-chain.md)–[15](15-sequencers-bridges-trust.md)) — and explain every trust assumption along the way.
+🎉 **That's Part II.** You can now trace a transaction from a private key ([03](03-cryptography.md)) through L1 state and consensus ([04](04-accounts-and-state.md)–[09](09-bitcoin-contrast.md)), up to a rollup that scales it ([10](10-why-scale-off-chain.md)–[15](15-sequencers-bridges-trust.md)) — and explain every trust assumption along the way.
+
+➡️ Next: [**16 · The EVM**](16-evm.md) — Part III opens the black boxes.
 
 ⬅️ Back to the [**README**](../README.md) · Revisit [**10 · Why Scale Off-Chain**](10-why-scale-off-chain.md)

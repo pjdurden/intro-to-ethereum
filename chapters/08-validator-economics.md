@@ -58,13 +58,9 @@ Recall EIP-1559 ([Chapter 05](05-transactions.md#eip-1559-fee-model)): the **bas
 
 ## APR in practice
 
-| Era | Staked ETH | APR |
-|---|---|---|
-| Early (few validators) | small | **8–10%** |
-| At 32M ETH staked | 32M ETH | **~2.9%** (protocol rewards only) |
-| Sophisticated operators (with MEV-Boost) | — | **5–8%+** real yield |
+The base reward formula sets the protocol part of the yield. At **32M ETH staked** it comes to at most **~2.9%** a year. Because of the square root, a quarter of that stake would earn **twice** the rate, which is why yields were higher when fewer validators had joined.
 
-**MEV-Boost** lets proposers auction their block space to builders who construct maximally-profitable blocks (arbitrage, liquidations), pushing real yield well above the protocol base rate for operators who run it.
+**Tips and MEV come on top**, and only when you propose a block. They vary from block to block, and no protocol formula sets them. **MEV-Boost** lets proposers take bids for their block from specialized builders, who assemble it to capture arbitrage, liquidations and similar profits ([ethereum.org on PBS](https://ethereum.org/roadmap/pbs/)).
 
 ---
 
@@ -85,7 +81,7 @@ Below **⅔ participation**, the **inactivity leak** ([Chapter 06](06-consensus.
 - Base reward = `effective_balance × 64 / sqrt(total_stake)` per epoch, in Gwei — shrinks **~30% per doubling** of total stake, not 50%.
 - A validator needs **32 ETH** to start and, with compounding credentials, can stake up to **2048 ETH** (EIP-7251). Rewards, proposal odds and slashing all scale with that balance.
 - It splits **target 41% / source 22% / head 22% / proposer 12.5% / sync committee 3%**, with votes gated on **timeliness**.
-- Proposers also collect **tips** (base fee is burned). Protocol rewards are **~2.9%** a year at 32M ETH staked, **5–8%+** with MEV. Below ⅔ participation, rewards stop and offline validators **bleed stake**.
+- Proposers also collect **tips** (base fee is burned). Protocol rewards are **~2.9%** a year at 32M ETH staked; tips and MEV add a variable amount. Below ⅔ participation, rewards stop and offline validators **bleed stake**.
 
 > **Upgrade facts last checked 25 December 2026**, with Pectra (7 May 2025) and Fusaka (3 December 2025) live on mainnet. Sources: [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251), [Electra consensus spec](https://github.com/ethereum/consensus-specs/blob/master/specs/electra/beacon-chain.md). Reward weights and timeliness: [Altair](https://github.com/ethereum/consensus-specs/blob/master/specs/altair/beacon-chain.md), [Deneb](https://github.com/ethereum/consensus-specs/blob/master/specs/deneb/beacon-chain.md).
 

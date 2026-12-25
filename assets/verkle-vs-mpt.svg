@@ -29,13 +29,13 @@
     <rect x="260" y="240" width="40" height="22" rx="3"/>
   </g>
   <text x="180" y="300" text-anchor="middle" class="small" fill="#f0883e">~15 sibling hashes per level &#215; depth</text>
-  <text x="180" y="320" text-anchor="middle" class="small" fill="#f0883e">witness &#8776; megabytes per block</text>
+  <text x="180" y="320" text-anchor="middle" class="small" fill="#f0883e">1,000 values &#8776; 3.5 MB</text>
 
   <!-- divider -->
   <line x1="380" y1="80" x2="380" y2="340" stroke="#30363d" stroke-width="1" stroke-dasharray="4 4"/>
 
   <!-- Verkle side -->
-  <text x="430" y="92" class="lbl" fill="#3fb950">Verkle proof (the Verge)</text>
+  <text x="430" y="92" class="lbl" fill="#3fb950">Verkle proof (proposed)</text>
   <line x1="560" y1="110" x2="480" y2="160" stroke="#30363d" stroke-width="2"/>
   <line x1="560" y1="110" x2="560" y2="160" stroke="#30363d" stroke-width="2"/>
   <line x1="560" y1="110" x2="640" y2="160" stroke="#30363d" stroke-width="2"/>
@@ -50,7 +50,7 @@
   </g>
   <text x="560" y="262" text-anchor="middle" class="small" fill="#3fb950">one vector commitment</text>
   <text x="560" y="282" text-anchor="middle" class="small" fill="#3fb950">no siblings revealed</text>
-  <text x="560" y="320" text-anchor="middle" class="small" fill="#3fb950">witness &#8776; ~200 KB per block</text>
+  <text x="560" y="320" text-anchor="middle" class="small" fill="#3fb950">1,000 values &#8776; 150 kB</text>
 
   <text x="380" y="372" text-anchor="middle" class="small">small witnesses &#8594; stateless clients can verify a block without storing the whole state</text>
   <text x="380" y="390" text-anchor="middle" class="small" fill="#8b949e">Ethereum's design uses IPA-based Pedersen commitments (no trusted setup)</text>

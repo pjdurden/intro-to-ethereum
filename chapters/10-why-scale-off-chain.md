@@ -60,7 +60,9 @@ flowchart LR
     L1 --> sec[("security inherited<br/>from L1")]
 ```
 
-> This is the whole pivot: **don't scale the base layer, scale on top of it.** The L1 stays small enough for anyone to verify; the rollups do the volume.
+> This is the whole pivot: **do most of the scaling on top of the base layer.** The L1 stays small enough for anyone to verify; the rollups do the volume.
+
+L1 is not frozen, though. Fusaka raised the recommended gas limit from 36M to **60M** ([EIP-7935](https://eips.ethereum.org/EIPS/eip-7935)), and a longer-term plan has validators check a **proof** of each block instead of re-executing it ([ethereum.org on scaling](https://ethereum.org/roadmap/scaling/)).
 
 ---
 
@@ -68,6 +70,6 @@ flowchart LR
 
 - The **trilemma** forces a choice; L1 picks decentralization + security, which caps throughput because every node re-executes everything.
 - Bigger blocks / faster slots / siloed chains all pay with the property L1 is protecting.
-- The **rollup-centric roadmap** scales *above* L1: execute off-chain, settle on-chain, inherit L1 security.
+- The **rollup-centric roadmap** scales mostly *above* L1: execute off-chain, settle on-chain, inherit L1 security.
 
 ➡️ Next: [**11 · The Rollup Blueprint**](11-rollup-blueprint.md) — the architecture every rollup shares.

@@ -1,6 +1,6 @@
 # 17 · Verkle Trees & the Frontier
 
-> The MPT ([Chapter 02](02-merkle-and-mpt.md)) is correct and battle-tested — and its **proofs are too big** for the next thing Ethereum wants: **stateless clients**. This closing chapter is the leading plan to fix that, and an honest note that the frontier is still moving.
+> The MPT ([Chapter 02](02-merkle-and-mpt.md)) is correct and battle-tested — and its **proofs are too big** for the next thing Ethereum wants: **stateless clients**. This closing chapter explains **Verkle trees**, for years the leading plan to fix that, and why the plan has since moved to a **binary tree**.
 
 ---
 
@@ -8,7 +8,7 @@
 
 To prove a single value in a Merkle Patricia Trie, you must supply the **sibling hashes at every node along the path** ([Chapter 02](02-merkle-and-mpt.md#merkle-proof)). Ethereum's branch nodes are **16-way**, so each level can require **up to 15 sibling hashes** — and a real state proof touches many levels and many keys.
 
-The result: a **witness** (the bundle of proofs needed to verify a block against the state root) is **megabytes**. That's fine when every validator already stores the full state and doesn't need a witness. It is fatal for the goal below.
+The result: a **witness** (the bundle of proofs needed to verify a block against the state root) is **megabytes**: about 3.5 MB for 1,000 values ([ethereum.org](https://ethereum.org/roadmap/verkle-trees/)), and around 18 MB in the worst case estimated by [EIP-6800](https://eips.ethereum.org/EIPS/eip-6800). That's fine when every validator already stores the full state and doesn't need a witness. It is fatal for the goal below.
 
 ---
 
@@ -33,11 +33,12 @@ No siblings to ship → the witness collapses.
   <img src="../assets/verkle-vs-mpt.svg" alt="MPT proof ships many sibling hashes; Verkle ships one short commitment per level" width="700">
 </p>
 
-| | **MPT (today)** | **Verkle (planned)** |
+| | **MPT (today)** | **Verkle (proposed, now set aside)** |
 |---|---|---|
 | Branching | 16-way | **256-way** (wide + shallow) |
 | Per-level proof | up to 15 sibling hashes | **one short commitment, no siblings** |
-| Block witness | ~megabytes | **~hundreds of KB** |
+| Average proof for one account | ~3 kB | **~200 bytes** ([EIP-6800](https://eips.ethereum.org/EIPS/eip-6800)) |
+| Witness for 1,000 values | ~3.5 MB | **~150 kB** ([ethereum.org](https://ethereum.org/roadmap/verkle-trees/)) |
 | Commitment primitive | Keccak-256 hash | **vector commitment** |
 
 > Same tree-of-commitments concept as Merkle ([Chapter 02](02-merkle-and-mpt.md)); the win is purely in *how a node commits to its children*. Swapping hashes for vector commitments turns "reveal all siblings" into "reveal nothing but one proof."
@@ -48,26 +49,34 @@ No siblings to ship → the witness collapses.
 
 Ethereum's Verkle design uses **IPA-based Pedersen commitments** (an *inner-product argument* over the Banderwagon curve) — chosen specifically so there's **no trusted setup**. This is a different primitive from the **KZG commitments** used for blobs ([Chapter 14](14-data-availability.md#eip-4844-blobs-proto-danksharding)), though both belong to the same family of polynomial/vector commitments that make "prove one element succinctly" possible.
 
-The wider, shallower **256-way** tree means fewer levels, and each level contributes only a small proof — so total witness size stays manageable even across many touched keys.
+The wider, shallower **256-way** tree means fewer levels, and each level contributes only a small proof — so total witness size stays manageable even across many touched keys. It is not tiny in every case: Vitalik Buterin put the worst case at about **2.6 MB** per block at a 30M gas limit ([2024 estimate](https://vitalik.eth.limo/general/2024/10/23/futures4.html)).
 
 ---
 
-## Honest status: the frontier moves
+## Honest status: the frontier moved
 
-In Ethereum's roadmap this upgrade is **"the Verge"** — making the chain verifiable with small witnesses. As of early 2026 it is **planned, not shipped**, and the design is genuinely contested:
+In Ethereum's roadmap this goal is **"the Verge"** — making the chain verifiable with small witnesses. As of December 2026 nothing has shipped, and **Verkle trees are no longer the plan** ([ethereum.org](https://ethereum.org/roadmap/verkle-trees/)):
 
-- **Verkle trees** were the long-standing front-runner.
-- But improvements in **STARK proving** ([Chapter 13](13-zk-rollups.md#snark-vs-stark)) revived a competing idea: keep a simple **binary Merkle tree** (often over a hash like Poseidon) and make witnesses small by **STARK-proving the state transition** instead of switching commitment schemes. This avoids new, less-battle-tested elliptic-curve cryptography and is **post-quantum**.
+- The Verkle proposal, [EIP-6800](https://eips.ethereum.org/EIPS/eip-6800), is marked **Stagnant**.
+- The current proposal is a **partitioned binary tree**, [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297), which builds on the earlier [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Both are **drafts**, and no network upgrade is scheduled to include the switch.
 
-> Treat the destination as settled and the vehicle as open: Ethereum **will** move to small-witness, stateless-friendly state — whether via Verkle's vector commitments or a STARK-proved binary tree is the live debate. Either way, the MPT of [Chapter 02](02-merkle-and-mpt.md) is the *current* design, not the final one.
+Why the change?
+
+- **Quantum computers:** Verkle commitments rest on elliptic curves, which a quantum computer could break. A binary tree needs only a hash function.
+- **Better provers:** as STARK-style proofs ([Chapter 13](13-zk-rollups.md#snark-vs-stark)) get faster, a whole block's state access can be proved at once, so tiny native proofs matter less.
+- **Binary beats 16-way anyway:** with one sibling per level instead of fifteen, a proof in a tree of 2²⁴ items shrinks from 2,880 bytes to **768** ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)).
+
+The hash function is still open: the drafts use BLAKE3 as a placeholder.
+
+> Treat the destination as steady and the vehicle as unfinished: small-witness, stateless-friendly state is the goal, and a binary tree is today's candidate. Until an upgrade ships it, the MPT of [Chapter 02](02-merkle-and-mpt.md) is what Ethereum runs on.
 
 ---
 
 ## Key takeaways
 
 - MPT proofs require **all sibling hashes per level**, making witnesses **megabytes** — too big for **stateless clients**.
-- **Verkle trees** swap hashing for **vector commitments**: a node commits to all children at once and proves one with a **constant-size, sibling-free** proof, shrinking witnesses to hundreds of KB and widening the tree to **256-way**.
-- Ethereum's Verkle uses **IPA/Pedersen** commitments (no trusted setup). The goal — **small-witness statelessness ("the Verge")** — is committed; **Verkle vs a STARK-proved binary tree** is still being decided.
+- **Verkle trees** swap hashing for **vector commitments**: a node commits to all children at once and proves one with a **constant-size, sibling-free** proof, shrinking a 1,000-value witness from about 3.5 MB to 150 kB and widening the tree to **256-way**.
+- Ethereum's Verkle design uses **IPA/Pedersen** commitments (no trusted setup), which a quantum computer could break. The goal, **small-witness statelessness ("the Verge")**, stands, but the proposal has moved to a **hash-based binary tree** (EIP-8297, a draft with no upgrade scheduled).
 
 ---
 

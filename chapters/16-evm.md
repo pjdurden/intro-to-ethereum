@@ -108,4 +108,4 @@ Some operations are too expensive to express in opcodes, so the EVM exposes them
 
 > **Formulas and constants last checked 25 December 2026**, with Fusaka live on mainnet. Sources: [EIP-2929](https://eips.ethereum.org/EIPS/eip-2929), [EIP-1014](https://eips.ethereum.org/EIPS/eip-1014), [Osaka gas table](https://github.com/ethereum/execution-specs/blob/master/src/ethereum/forks/osaka/vm/gas.py).
 
-➡️ Next: [**17 · Verkle Trees**](17-verkle-trees.md) — how Ethereum plans to shrink the state proofs from [Chapter 02](02-merkle-and-mpt.md).
+➡️ Next: [**17 · Verkle Trees**](17-verkle-trees.md) — the ideas for shrinking the state proofs from [Chapter 02](02-merkle-and-mpt.md).

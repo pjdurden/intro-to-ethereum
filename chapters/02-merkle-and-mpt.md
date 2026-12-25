@@ -50,15 +50,17 @@ To prove a key exists **without sending the full tree**: send the path from root
 | **Branch node** | An actual **fork** — up to **16 children** in Ethereum (one per hex *nibble*, 0–f) plus a value slot. |
 | **Leaf node** | A **terminal** node holding the final key-end + value. |
 
-> Ethereum keys are hashed and read as **hex nibbles** (4 bits at a time), which is why branch nodes are 16-way rather than binary.
+> Keys are read as **hex nibbles** (4 bits at a time), which is why branch nodes are 16-way rather than binary. State and storage keys are **hashed** first; the per-block tries use the item's index as the key ([ethereum.org](https://ethereum.org/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)).
 
 ### How it's stored
 
-- Each node is stored in **LevelDB keyed by its own hash**.
+- In the classic layout, each node is stored in a key-value database (such as LevelDB) **keyed by its own hash**. Nodes shorter than 32 bytes are placed inside their parent instead.
 - Nodes store their **children's hashes** (not their own).
 - "Pointers" are **hashes, not memory addresses**. Two consequences fall out for free:
-  - **Historical state** is just an old root hash — keep the old root, you can still walk the old tree.
+  - **Historical state**, if a node keeps it, is just an old root hash — keep the old root, you can still walk the old tree.
   - **Structural sharing** — unchanged subtrees are automatically reused across versions, because identical content hashes to the same key.
+
+> Clients are free to store the trie differently, since only the root is part of the protocol. New Geth databases use a **path-based** layout by default: nodes are keyed by their position and only one version of the state is kept on disk, with diffs for recent changes ([Geth source](https://github.com/ethereum/go-ethereum/blob/master/core/rawdb/accessors_trie.go)).
 
 ```mermaid
 flowchart TB
@@ -76,6 +78,7 @@ flowchart TB
 - **World state** — `address → account`
 - **Transaction trie** — the block's transactions
 - **Receipts trie** — per-transaction execution receipts
+- **Withdrawals trie** — validator withdrawals in the block, since Shanghai ([EIP-4895](https://eips.ethereum.org/EIPS/eip-4895))
 - **Storage trie** — one per contract, for its own variables ([Chapter 04](04-accounts-and-state.md))
 
 ---
@@ -84,6 +87,6 @@ flowchart TB
 
 - **Merkle tree** = hashes all the way up to one root; proves membership in `O(log n)` via sibling hashes.
 - **MPT** = Patricia trie + Merkle hashing → verifiable key→value store.
-- Nodes are content-addressed by hash, so old roots stay walkable and unchanged subtrees are shared for free.
+- Nodes are content-addressed by hash, so unchanged subtrees can be shared, and old roots stay walkable where a client keeps the old nodes.
 
 ➡️ Next: [**03 · Cryptography**](03-cryptography.md) — the hash and signature primitives that make all of this trustless.

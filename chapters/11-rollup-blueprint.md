@@ -23,11 +23,11 @@ A monolithic L1 does **execution**, **settlement**, and **data availability** al
 ## The lifecycle of a rollup batch
 
 1. **Users transact on L2.** Same accounts/EVM mental model as L1 ([Chapter 04](04-accounts-and-state.md)), but on the rollup.
-2. **A sequencer orders and executes them.** It produces a new L2 state and a fresh L2 **state root** (an MPT root, exactly as on L1 — [Chapter 02](02-merkle-and-mpt.md)).
+2. **A sequencer orders and executes them.** It produces a new L2 state and a fresh L2 **state root** (the root of a Merkle tree over all L2 accounts, the same idea as on L1 — [Chapter 02](02-merkle-and-mpt.md); the exact tree varies by rollup).
 3. **It batches + compresses** many transactions into one payload.
 4. **It posts to L1:**
    - the **new state root** (for *settlement* — what L2 now claims is true), and
-   - the **transaction data** (for *data availability* — so anyone can recompute and check it, [Chapter 14](14-data-availability.md)).
+   - the **transaction data** (for *data availability* — so anyone can recompute and check it, [Chapter 14](14-data-availability.md)). Some ZK rollups post the resulting **state differences** instead, which is still enough to rebuild the state ([ethereum.org](https://ethereum.org/developers/docs/scaling/zk-rollups/)).
 5. **L1 makes it canonical** once the rollup's correctness mechanism is satisfied ([optimistic](12-optimistic-rollups.md) or [ZK](13-zk-rollups.md)).
 
 ```mermaid

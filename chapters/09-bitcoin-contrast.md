@@ -47,13 +47,13 @@ It is **Turing-incomplete by design**. The upside: no halting problem, so **no g
 | **BitVM** | Encodes Turing-complete computation into Script via **challenge–response fraud proofs**; computation happens off-chain, Bitcoin only adjudicates disputes. | Doesn't change the UTXO model; **very limited in practice**. |
 | **RSK** | EVM-compatible **sidechain**, pegged to Bitcoin via a federation. | A workaround *beside* Bitcoin, **not a change to Bitcoin itself**. |
 
-**Nobody has changed UTXO to natively support contracts.**
+**Bitcoin's own UTXO model still has no native support for stateful contracts.** Cardano shows the model can be extended for them, on a separate chain.
 
 ---
 
 ## The historical fork
 
-Vitalik proposed adding richer scripting / state to Bitcoin to the community in **2013**. It was **rejected on ideological grounds** — Bitcoin's minimalism is a feature to its community, not a bug. So he built **Ethereum** instead, with the account model and global state that make everything in the previous eight chapters possible.
+In October **2013**, Vitalik Buterin sent the team behind **Mastercoin**, a protocol built on top of Bitcoin, a proposal to generalize its contracts with a scripting language. They were impressed but **not interested in dropping everything to go in that direction**. By December he had a design of his own ([his account](https://vitalik.eth.limo/general/2017/09/14/prehistory.html)): **Ethereum**, with the account model and global state that make everything in the previous eight chapters possible.
 
 > The UTXO-vs-account split isn't a detail — it's the fork in the road. One chain optimized for being *hard money with a deliberately small attack surface*; the other for being a *world computer*. Both choices are coherent; they're just different answers to "what is a blockchain for?"
 
@@ -63,7 +63,7 @@ Vitalik proposed adding richer scripting / state to Bitcoin to the community in 
 
 - **UTXO has no persistent state** — there's nowhere for contract variables to live between transactions.
 - **Bitcoin Script is Turing-incomplete by design** — no loops, no storage, no chain access (so no gas needed, but no general computation).
-- Workarounds (eUTXO, BitVM, RSK) bend around the model but don't change it. Ethereum exists because the account-model proposal was rejected in 2013.
+- Workarounds (eUTXO, BitVM, RSK) bend around the model but don't change it. Ethereum grew out of a more general contract design that the Mastercoin team did not take up in 2013.
 
 ---
 

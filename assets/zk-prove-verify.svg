@@ -50,6 +50,6 @@
   <path d="M520,160 H580" stroke="#30363d" stroke-width="2"/>
 
   <!-- comparison footer -->
-  <text x="380" y="262" text-anchor="middle" class="small" fill="#a371f7">SNARK &#8212; tiny proof, needs a trusted setup &#183; STARK &#8212; bigger proof, no setup, post-quantum</text>
+  <text x="380" y="262" text-anchor="middle" class="small" fill="#a371f7">SNARK &#8212; tiny proof, often needs a trusted setup &#183; STARK &#8212; bigger proof, no setup, post-quantum</text>
   <text x="380" y="312" text-anchor="middle" class="small">no challenge window: validity is proven up front, so withdrawals finalize fast (proving is the cost)</text>
 </svg>
